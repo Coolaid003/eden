@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2024 yuzu Emulator Project
@@ -11,6 +11,7 @@
 #include "core/hle/service/aoc/addon_content_manager.h"
 #include "core/hle/service/apm/apm.h"
 #include "core/hle/service/audio/audio.h"
+#include "core/hle/service/banana/banana.h"
 #include "core/hle/service/bcat/bcat.h"
 #include "core/hle/service/bpc/bpc.h"
 #include "core/hle/service/btdrv/btdrv.h"
@@ -26,6 +27,8 @@
 #include "core/hle/service/glue/glue.h"
 #include "core/hle/service/grc/grc.h"
 #include "core/hle/service/hid/hid.h"
+#include "core/hle/service/htc/htc.h"
+#include "core/hle/service/htcs/htcs.h"
 #include "core/hle/service/ipc_helpers.h"
 #include "core/hle/service/jit/jit.h"
 #include "core/hle/service/lbl/lbl.h"
@@ -49,6 +52,7 @@
 #include "core/hle/service/olsc/olsc.h"
 #include "core/hle/service/omm/omm.h"
 #include "core/hle/service/pcie/pcie.h"
+#include "core/hle/service/pcm/pcm.h"
 #include "core/hle/service/pctl/pctl.h"
 #include "core/hle/service/pcv/pcv.h"
 #include "core/hle/service/pm/pm.h"
@@ -102,6 +106,7 @@ Services::Services(std::shared_ptr<SM::ServiceManager>& sm, Core::System& system
         {"am",         &AM::LoopProcess},
         {"aoc",        &AOC::LoopProcess},
         {"apm",        &APM::LoopProcess},
+        {"banana",     &Banana::LoopProcess},
         {"bcat",       &BCAT::LoopProcess},
         {"bpc",        &BPC::LoopProcess},
         {"btdrv",      &BtDrv::LoopProcess},
@@ -118,6 +123,8 @@ Services::Services(std::shared_ptr<SM::ServiceManager>& sm, Core::System& system
         {"glue",       &Glue::LoopProcess},
         {"grc",        &GRC::LoopProcess},
         {"hid",        &HID::LoopProcess},
+        {"htc",        &HTC::LoopProcess},
+        {"htcs",       &HTCS::LoopProcess},
         {"lbl",        &LBL::LoopProcess},
         {"LogManager.Prod", &LM::LoopProcess},
         {"mig",        &Migration::LoopProcess},
@@ -136,6 +143,7 @@ Services::Services(std::shared_ptr<SM::ServiceManager>& sm, Core::System& system
         {"olsc",       &OLSC::LoopProcess},
         {"omm",        &OMM::LoopProcess},
         {"pcie",       &PCIe::LoopProcess},
+        {"pcm",        &PCM::LoopProcess},
         {"pctl",       &PCTL::LoopProcess},
         {"pcv",        &PCV::LoopProcess},
         {"prepo",      &PlayReport::LoopProcess},
